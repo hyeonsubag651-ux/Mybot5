@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SYSTEM_CRITICAL_ERROR</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+        
+        #hacker-video {
+            position: fixed; right: 0; bottom: 0;
+            min-width: 100%; min-height: 100%;
+            z-index: -1; filter: brightness(0.5) sepia(1) hue-rotate(100deg); /* 해커 느낌 초록 필터 */
+        }
+
+        .hacker-text {
+            position: absolute;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            text-shadow: 0 0 8px #00ff00;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 100;
+            transition: transform 0.1s linear;
+        }
+    </style>
+</head>
+<body>
+
+    <video id="hacker-video" autoplay loop muted playsinline>
+        <source src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJ6emZueXN6ZzR0bmR6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3R6Z3ImZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PXY/o0vwzuFwCGAFO/giphy.mp4" type="video/mp4">
+    </video>
+
+    <script>
+        // 사용자님이 요청하신 찰진 문구들
+        const phrases = [
+            "케켘 앟앟앟앟앟앟!!!!",
+            "넌 해킹당했땃!!!!",
+            "돈 내놔. ㅠㅠ",
+            "저 거지인데 당신의 핸드폰 해킹해서...",
+            "계좌에서.. 돈좀 빼갈게요..",
+            "으헤헤헿 털리는 중...",
+            "입금 안 하면 폰 폭파함 💥",
+            "잔액 조회 중... (탈탈)",
+            "HACKING_COMPLETE_100%"
+        ];
+
+        function createText() {
+            const text = document.createElement('div');
+            text.className = 'hacker-text';
+            text.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+            
+            // 초기 랜덤 위치
+            let posX = Math.random() * 70;
+            let posY = Math.random() * 90;
+            text.style.left = posX + 'vw';
+            text.style.top = posY + 'vh';
+            text.style.fontSize = (Math.random() * 15 + 20) + 'px';
+            
+            document.body.appendChild(text);
+
+            // 글자가 화면 안에서 튕겨다니게 만들기
+            let velX = (Math.random() - 0.5) * 5;
+            let velY = (Math.random() - 0.5) * 5;
+
+            const move = setInterval(() => {
+                posX += velX;
+                posY += velY;
+
+                // 벽에 닿으면 튕기기
+                if (posX <= 0 || posX >= 80) velX *= -1;
+                if (posY <= 0 || posY >= 95) velY *= -1;
+
+                text.style.left = posX + 'vw';
+                text.style.top = posY + 'vh';
+            }, 30);
+
+            // 7초 뒤에 자연스럽게 삭제 (너무 많아지면 렉걸리니까!)
+            setTimeout(() => {
+                clearInterval(move);
+                text.style.opacity = '0';
+                setTimeout(() => text.remove(), 500);
+            }, 7000);
+        }
+
+        // 0.4초마다 새로운 글자 생성
+        setInterval(createText, 400);
+
+        // 터치하면 소리 재생 (여기에 무서운 배경음악 넣으면 최고)
+        window.onclick = () => {
+            const video = document.getElementById('hacker-video');
+            video.muted = false;
+            video.play();
+        };
+    </script>
+</body>
+</html>
